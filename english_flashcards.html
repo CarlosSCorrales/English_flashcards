@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Vocabulary Flashcards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .level-info {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .level-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .level-btn {
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .level-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .level-btn.active {
+            border: 2px solid white;
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .level-btn .level-name {
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .level-btn .level-count {
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+
+        .stats {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .card-container {
+            perspective: 1000px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        .card-content {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .card-type {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+        }
+
+        .example {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .pronunciation {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            font-size: 1em;
+            color: #667eea;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+
+        .pronunciation::before {
+            content: "🔊 ";
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #e53e3e;
+            transform: translateY(-2px);
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.3);
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #48bb78;
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .hint {
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .card {
+                padding: 40px 20px;
+                min-height: 350px;
+            }
+            
+            .card-content {
+                font-size: 1.4em;
+            }
+            
+            button {
+                padding: 12px 20px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 English Flashcards</h1>
+            <div class="level-info" id="levelInfo"></div>
+        </div>
+
+        <div class="level-selector" id="levelSelector"></div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="currentCard">1</div>
+                <div class="stat-label">Tarjeta actual</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalCards">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="score">0</div>
+                <div class="stat-label">Correctas</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="card-container" onclick="flipCard()">
+            <div class="card" id="flashcard">
+                <div class="card-type" id="cardType">Expresión</div>
+                <div class="card-face card-front">
+                    <div class="card-content" id="question"></div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-content" id="answer"></div>
+                    <div class="pronunciation" id="pronunciation"></div>
+                    <div class="example" id="example"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hint">👆 Haz clic en la tarjeta para ver la respuesta</div>
+
+        <div class="controls">
+            <button class="btn-success" onclick="markCorrect()">✓ Correcta</button>
+            <button class="btn-danger" onclick="markIncorrect()">✗ Revisar</button>
+            <button class="btn-secondary" onclick="nextCard()">→ Siguiente</button>
+            <button class="btn-primary" onclick="shuffleCards()">🔀 Mezclar</button>
+        </div>
+    </div>
+
+    <script>
+        // NIVEL 1 - Expresiones idiomáticas básicas (30 cards)
+        const level1Cards = [
+            {type: "Expresión", q: "Let's get down to the nitty-gritty", a: "Vamos al meollo / a lo esencial", example: "Let's get down to the nitty-gritty of this proposal.", pronunciation: "lets get daun tu de NÍ-ti GRÍ-ti"},
+            {type: "Expresión", q: "What is the catch?", a: "¿Cuál es el truco? / ¿Dónde está la letra pequeña?", example: "This sounds too good to be true. What's the catch?", pronunciation: "wʌt ɪz ðə kætʃ"},
+            {type: "Expresión", q: "Cut me some slack", a: "Dame un poco de margen / no seas tan duro", example: "I'm trying my best, cut me some slack!", pronunciation: "kʌt mi sʌm slæk"},
+            {type: "Expresión", q: "Without further ado", a: "Sin más preámbulos", example: "Without further ado, let's begin.", pronunciation: "wɪˈðaʊt ˈfɜrðər əˈdu"},
+            {type: "Expresión", q: "Let it rip", a: "Dale con todo / arráncate", example: "We're ready, let it rip!", pronunciation: "let ɪt rɪp"},
+            {type: "Expresión", q: "If things go south", a: "Si la cosa se tuerce", example: "If things go south, call me.", pronunciation: "ɪf θɪŋz ɡoʊ saʊθ"},
+            {type: "Expresión", q: "Not by a long shot", a: "Ni de lejos / ni por asomo", example: "We're not finished, not by a long shot.", pronunciation: "nɑt baɪ ə lɔŋ ʃɑt"},
+            {type: "Expresión", q: "Right on cue", a: "Justo en el momento indicado", example: "Right on cue, the boss arrived.", pronunciation: "raɪt ɑn kju"},
+            {type: "Expresión", q: "The elephant in the room", a: "El tema que nadie quiere mencionar", example: "Let's address the elephant in the room.", pronunciation: "ði ˈɛləfənt ɪn ðə rum"},
+            {type: "Expresión", q: "On the fence", a: "Indeciso / entre dos opciones", example: "I'm on the fence about this.", pronunciation: "ɑn ðə fɛns"},
+            {type: "Expresión", q: "Rock the boat", a: "Alterar una situación estable", example: "Don't rock the boat.", pronunciation: "rɑk ðə boʊt"},
+            {type: "Expresión", q: "Get your shit together", a: "Pon tu vida en orden", example: "You need to get your shit together.", pronunciation: "ɡet jʊr ʃɪt təˈɡɛðər"},
+            {type: "Expresión", q: "I'm on edge", a: "Estoy tenso / nervioso", example: "I'm on edge today.", pronunciation: "aɪm ɑn ɛdʒ"},
+            {type: "Expresión", q: "Hang in there", a: "Aguanta / no te rindas", example: "Hang in there, it'll get better.", pronunciation: "hæŋ ɪn ðɛr"},
+            {type: "Expresión", q: "Hit me up", a: "Dame un toque / contáctame", example: "Hit me up later.", pronunciation: "hɪt mi ʌp"},
+            {type: "Expresión", q: "Between a rock and a hard place", a: "Entre la espada y la pared", example: "I'm between a rock and a hard place.", pronunciation: "bɪˈtwin ə rɑk ænd ə hɑrd pleɪs"},
+            {type: "Expresión", q: "Out of sight, out of mind", a: "Ojos que no ven, corazón que no siente", example: "Out of sight, out of mind.", pronunciation: "aʊt əv saɪt aʊt əv maɪnd"},
+            {type: "Expresión", q: "When in Rome", a: "Donde fueres, haz lo que vieres", example: "When in Rome, do as Romans do.", pronunciation: "wɛn ɪn roʊm"},
+            {type: "Expresión", q: "The ball is in your court", a: "Ahora te toca a ti decidir", example: "I've made my offer, the ball is in your court.", pronunciation: "ðə bɔl ɪz ɪn jʊr kɔrt"},
+            {type: "Expresión", q: "Break the ice", a: "Romper el hielo", example: "Let me break the ice with a joke.", pronunciation: "breɪk ði aɪs"},
+            {type: "Expresión", q: "Bite the bullet", a: "Apretar los dientes / aguantar", example: "We have to bite the bullet.", pronunciation: "baɪt ðə ˈbʊlɪt"},
+            {type: "Expresión", q: "Cost an arm and a leg", a: "Costar un ojo de la cara", example: "This car costs an arm and a leg.", pronunciation: "kɔst ən ɑrm ænd ə lɛɡ"},
+            {type: "Expresión", q: "A piece of cake", a: "Pan comido / muy fácil", example: "The exam was a piece of cake.", pronunciation: "ə pis əv keɪk"},
+            {type: "Expresión", q: "Hit the nail on the head", a: "Dar en el clavo", example: "You hit the nail on the head!", pronunciation: "hɪt ðə neɪl ɑn ðə hɛd"},
+            {type: "Expresión", q: "The last straw", a: "La gota que colma el vaso", example: "That was the last straw.", pronunciation: "ðə læst strɔ"},
+            {type: "Expresión", q: "Keep me posted", a: "Mantenme informado", example: "Keep me posted on the project.", pronunciation: "kip mi ˈpoʊstɪd"},
+            {type: "Expresión", q: "Catch up", a: "Ponerse al día", example: "Let's catch up over coffee.", pronunciation: "kætʃ ʌp"},
+            {type: "Expresión", q: "I kind of miss him", a: "Como que lo extraño", example: "I kind of miss the old office.", pronunciation: "aɪ kaɪnd əv mɪs hɪm"},
+            {type: "Expresión", q: "Lay it on me", a: "Dímelo / suéltalo", example: "Go ahead, lay it on me.", pronunciation: "leɪ ɪt ɑn mi"},
+            {type: "Expresión", q: "Fire away", a: "Dispara / adelante con las preguntas", example: "I'm ready, fire away!", pronunciation: "ˈfaɪər əˈweɪ"},
+        ];
+
+        // NIVEL 2 - Phrasal Verbs comunes (40 cards)
+        const level2Cards = [
+            {type: "Phrasal Verb", q: "Figure out", a: "Resolver / entender / descifrar", example: "I need to figure out how this works.", pronunciation: "ˈfɪɡjər aʊt"},
+            {type: "Phrasal Verb", q: "Find out", a: "Averiguar / descubrir", example: "How did you find out?", pronunciation: "faɪnd aʊt"},
+            {type: "Phrasal Verb", q: "Get over", a: "Superar emocionalmente", example: "I need to get over it.", pronunciation: "ɡɛt ˈoʊvər"},
+            {type: "Phrasal Verb", q: "Move on", a: "Seguir adelante", example: "It's time to move on.", pronunciation: "muv ɑn"},
+            {type: "Phrasal Verb", q: "Set forth", a: "Explicar oficialmente", example: "They set forth their plan.", pronunciation: "sɛt fɔrθ"},
+            {type: "Phrasal Verb", q: "Stand out", a: "Destacar", example: "Your work really stands out.", pronunciation: "stænd aʊt"},
+            {type: "Phrasal Verb", q: "Come up with", a: "Idear / se me ocurrió", example: "I came up with a solution.", pronunciation: "kʌm ʌp wɪð"},
+            {type: "Phrasal Verb", q: "Keep up with", a: "Mantenerse al día con", example: "Hard to keep up with changes.", pronunciation: "kip ʌp wɪð"},
+            {type: "Phrasal Verb", q: "Look into", a: "Investigar / examinar", example: "Let me look into this.", pronunciation: "lʊk ˈɪntu"},
+            {type: "Phrasal Verb", q: "Wrap it up", a: "Terminar / concluir", example: "Let's wrap it up.", pronunciation: "ræp ɪt ʌp"},
+            {type: "Phrasal Verb", q: "Wind down", a: "Ir terminando / relajarse", example: "Let's wind the party down.", pronunciation: "waɪnd daʊn"},
+            {type: "Phrasal Verb", q: "Pull over", a: "Detener el vehículo", example: "Please pull over here.", pronunciation: "pʊl ˈoʊvər"},
+            {type: "Phrasal Verb", q: "Dump someone", a: "Dejar / cortar con alguien", example: "She dumped him.", pronunciation: "dʌmp ˈsʌmwʌn"},
+            {type: "Phrasal Verb", q: "Sort it out", a: "Resolverlo / arreglarlo", example: "We need to sort this out.", pronunciation: "sɔrt ɪt aʊt"},
+            {type: "Phrasal Verb", q: "Snap up", a: "Hacerse con algo rápidamente", example: "Investors are snapping up properties.", pronunciation: "snæp ʌp"},
+            {type: "Phrasal Verb", q: "Run into", a: "Encontrarse con (por casualidad)", example: "I ran into an old friend.", pronunciation: "rʌn ˈɪntu"},
+            {type: "Phrasal Verb", q: "Hang out", a: "Pasar el rato", example: "Let's hang out this weekend.", pronunciation: "hæŋ aʊt"},
+            {type: "Phrasal Verb", q: "Work out", a: "Hacer ejercicio / funcionar", example: "I work out every morning.", pronunciation: "wɜrk aʊt"},
+            {type: "Phrasal Verb", q: "Call off", a: "Cancelar", example: "They called off the meeting.", pronunciation: "kɔl ɔf"},
+            {type: "Phrasal Verb", q: "Put off", a: "Posponer", example: "Don't put it off any longer.", pronunciation: "pʊt ɔf"},
+            {type: "Phrasal Verb", q: "Bring up", a: "Mencionar / sacar a colación", example: "Don't bring that up again.", pronunciation: "brɪŋ ʌp"},
+            {type: "Phrasal Verb", q: "Look forward to", a: "Esperar con ganas", example: "I look forward to seeing you.", pronunciation: "lʊk ˈfɔrwərd tu"},
+            {type: "Phrasal Verb", q: "Get along with", a: "Llevarse bien con", example: "I get along with my coworkers.", pronunciation: "ɡɛt əˈlɔŋ wɪð"},
+            {type: "Phrasal Verb", q: "Run out of", a: "Quedarse sin", example: "We're running out of time.", pronunciation: "rʌn aʊt əv"},
+            {type: "Phrasal Verb", q: "Drop out", a: "Abandonar", example: "He dropped out of school.", pronunciation: "drɑp aʊt"},
+            {type: "Phrasal Verb", q: "Stick around", a: "Quedarse / no irse", example: "I'm thinking about sticking around.", pronunciation: "stɪk əˈraʊnd"},
+            {type: "Phrasal Verb", q: "Take over", a: "Hacerse cargo", example: "I'll take over from here.", pronunciation: "teɪk ˈoʊvər"},
+            {type: "Phrasal Verb", q: "Back out", a: "Echarse atrás", example: "Don't back out now.", pronunciation: "bæk aʊt"},
+            {type: "Phrasal Verb", q: "Give in", a: "Ceder / rendirse", example: "Don't give in to pressure.", pronunciation: "ɡɪv ɪn"},
+            {type: "Phrasal Verb", q: "Turn down", a: "Rechazar", example: "He turned down the offer.", pronunciation: "tɜrn daʊn"},
+            {type: "Phrasal Verb", q: "Put up with", a: "Aguantar / tolerar", example: "I can't put up with this.", pronunciation: "pʊt ʌp wɪð"},
+            {type: "Phrasal Verb", q: "Carry on", a: "Continuar", example: "Carry on with your work.", pronunciation: "ˈkæri ɑn"},
+            {type: "Phrasal Verb", q: "Show up", a: "Aparecer / presentarse", example: "He didn't show up.", pronunciation: "ʃoʊ ʌp"},
+            {type: "Phrasal Verb", q: "Break down", a: "Averiarse / descomponerse", example: "My car broke down.", pronunciation: "breɪk daʊn"},
+            {type: "Phrasal Verb", q: "Go through", a: "Pasar por / experimentar", example: "She's going through a tough time.", pronunciation: "ɡoʊ θru"},
+            {type: "Phrasal Verb", q: "Set up", a: "Establecer / configurar", example: "Let's set up a meeting.", pronunciation: "sɛt ʌp"},
+            {type: "Phrasal Verb", q: "Make up", a: "Inventar / reconciliarse", example: "They made up after the fight.", pronunciation: "meɪk ʌp"},
+            {type: "Phrasal Verb", q: "Look up", a: "Buscar (información)", example: "Look it up online.", pronunciation: "lʊk ʌp"},
+            {type: "Phrasal Verb", q: "Hand over", a: "Entregar", example: "Hand over the documents.", pronunciation: "hænd ˈoʊvər"},
+            {type: "Phrasal Verb", q: "Come across", a: "Encontrarse con / dar la impresión", example: "I came across this article.", pronunciation: "kʌm əˈkrɔs"},
+        ];
+
+        // NIVEL 3 - Vocabulario de Negocios (40 cards)
+        const level3Cards = [
+            {type: "Negocios", q: "Step up", a: "Asumir responsabilidad", example: "Someone needs to step up.", pronunciation: "stɛp ʌp"},
+            {type: "Negocios", q: "Call the shots", a: "Tomar las decisiones", example: "He's calling the shots now.", pronunciation: "kɔl ðə ʃɑts"},
+            {type: "Negocios", q: "Live up to", a: "Estar a la altura de", example: "I'll try to live up to expectations.", pronunciation: "lɪv ʌp tu"},
+            {type: "Negocios", q: "Carve out", a: "Forjarse / crearse", example: "She's carving out a career.", pronunciation: "kɑrv aʊt"},
+            {type: "Negocios", q: "Iron out", a: "Resolver problemas", example: "We need to iron out issues.", pronunciation: "ˈaɪərn aʊt"},
+            {type: "Negocios", q: "Tackle", a: "Abordar / enfrentar", example: "We need to tackle this.", pronunciation: "ˈtækəl"},
+            {type: "Negocios", q: "Leverage", a: "Aprovechar", example: "We should leverage our network.", pronunciation: "ˈlɛvərɪdʒ"},
+            {type: "Negocios", q: "Streamline", a: "Optimizar / agilizar", example: "We're streamlining operations.", pronunciation: "ˈstrimlaɪn"},
+            {type: "Negocios", q: "Bottom line", a: "Lo esencial / resultado final", example: "The bottom line is profit.", pronunciation: "ˈbɑtəm laɪn"},
+            {type: "Negocios", q: "Thorny issues", a: "Problemas espinosos", example: "Let's address thorny issues.", pronunciation: "ˈθɔrni ˈɪʃuz"},
+            {type: "Negocios", q: "Weather the storm", a: "Capear la tormenta", example: "We're weathering the storm.", pronunciation: "ˈwɛðər ðə stɔrm"},
+            {type: "Negocios", q: "Raise the bar", a: "Elevar el listón", example: "We need to raise the bar.", pronunciation: "reɪz ðə bɑr"},
+            {type: "Negocios", q: "Push the envelope", a: "Ir más allá de los límites", example: "They're pushing the envelope.", pronunciation: "pʊʃ ði ˈɛnvəˌloʊp"},
+            {type: "Negocios", q: "Get the ball rolling", a: "Poner las cosas en marcha", example: "Let's get the ball rolling.", pronunciation: "ɡɛt ðə bɔl ˈroʊlɪŋ"},
+            {type: "Negocios", q: "Think outside the box", a: "Pensar fuera de la caja", example: "We need to think outside the box.", pronunciation: "θɪŋk ˌaʊtˈsaɪd ðə bɑks"},
+            {type: "Negocios", q: "Touch base", a: "Ponerse en contacto brevemente", example: "Let's touch base next week.", pronunciation: "tʌtʃ beɪs"},
+            {type: "Negocios", q: "Circle back", a: "Volver sobre el tema", example: "Let's circle back to this.", pronunciation: "ˈsɜrkəl bæk"},
+            {type: "Negocios", q: "Low-hanging fruit", a: "Objetivos fáciles de alcanzar", example: "Let's go for low-hanging fruit.", pronunciation: "loʊ ˈhæŋɪŋ frut"},
+            {type: "Negocios", q: "Move the needle", a: "Hacer una diferencia significativa", example: "This will move the needle.", pronunciation: "muv ðə ˈnidəl"},
+            {type: "Negocios", q: "Get in the weeds", a: "Entrar en detalles minuciosos", example: "Don't get in the weeds.", pronunciation: "ɡɛt ɪn ðə widz"},
+            {type: "Negocios", q: "Run it up the flagpole", a: "Presentar la idea para aprobación", example: "Let's run it up the flagpole.", pronunciation: "rʌn ɪt ʌp ðə ˈflæɡˌpoʊl"},
+            {type: "Negocios", q: "Bandwidth", a: "Capacidad / disponibilidad", example: "I don't have the bandwidth.", pronunciation: "ˈbændˌwɪdθ"},
+            {type: "Negocios", q: "Stakeholder", a: "Parte interesada", example: "All stakeholders must agree.", pronunciation: "ˈsteɪkˌhoʊldər"},
+            {type: "Negocios", q: "Scalable", a: "Escalable", example: "We need a scalable solution.", pronunciation: "ˈskeɪləbəl"},
+            {type: "Negocios", q: "Disruptive", a: "Disruptivo / revolucionario", example: "It's a disruptive technology.", pronunciation: "dɪsˈrʌptɪv"},
+            {type: "Negocios", q: "Synergy", a: "Sinergia", example: "We're looking for synergy.", pronunciation: "ˈsɪnərdʒi"},
+            {type: "Negocios", q: "Pivot", a: "Cambiar de dirección estratégica", example: "We need to pivot our strategy.", pronunciation: "ˈpɪvət"},
+            {type: "Negocios", q: "Ecosystem", a: "Ecosistema empresarial", example: "The startup ecosystem is growing.", pronunciation: "ˈikoʊˌsɪstəm"},
+            {type: "Negocios", q: "Value proposition", a: "Propuesta de valor", example: "What's your value proposition?", pronunciation: "ˈvælju ˌprɑpəˈzɪʃən"},
+            {type: "Negocios", q: "Go-to-market strategy", a: "Estrategia de comercialización", example: "We need a go-to-market strategy.", pronunciation: "ɡoʊ tu ˈmɑrkɪt ˈstrætədʒi"},
+            {type: "Negocios", q: "Burn rate", a: "Tasa de gasto", example: "Our burn rate is too high.", pronunciation: "bɜrn reɪt"},
+            {type: "Negocios", q: "Runway", a: "Tiempo hasta quedarse sin dinero", example: "We have 6 months of runway.", pronunciation: "ˈrʌnˌweɪ"},
+            {type: "Negocios", q: "Deep dive", a: "Análisis profundo", example: "Let's do a deep dive.", pronunciation: "dip daɪv"},
+            {type: "Negocios", q: "Drill down", a: "Profundizar en los detalles", example: "We need to drill down.", pronunciation: "drɪl daʊn"},
+            {type: "Negocios", q: "Ballpark figure", a: "Cifra aproximada", example: "Give me a ballpark figure.", pronunciation: "ˈbɔlˌpɑrk ˈfɪɡjər"},
+            {type: "Negocios", q: "Headcount", a: "Número de empleados", example: "What's our current headcount?", pronunciation: "ˈhɛdˌkaʊnt"},
+            {type: "Negocios", q: "Ramp up", a: "Aumentar / acelerar", example: "We're ramping up production.", pronunciation: "ræmp ʌp"},
+            {type: "Negocios", q: "Scale back", a: "Reducir", example: "We need to scale back costs.", pronunciation: "skeɪl bæk"},
+            {type: "Negocios", q: "Double down", a: "Aumentar el compromiso / apostar más", example: "They're doubling down on AI.", pronunciation: "ˈdʌbəl daʊn"},
+            {type: "Negocios", q: "Table it", a: "Posponer para más tarde", example: "Let's table this discussion.", pronunciation: "ˈteɪbəl ɪt"},
+        ];
+
+        // NIVEL 4 - Adjetivos útiles (40 cards)
+        const level4Cards = [
+            {type: "Adjetivo", q: "Dodgy", a: "Sospechoso / turbio", example: "That deal looks dodgy.", pronunciation: "ˈdɑdʒi"},
+            {type: "Adjetivo", q: "Adamant", a: "Firme / categórico", example: "He's adamant about it.", pronunciation: "ˈædəmənt"},
+            {type: "Adjetivo", q: "Compelling", a: "Convincente / fascinante", example: "A compelling argument.", pronunciation: "kəmˈpɛlɪŋ"},
+            {type: "Adjetivo", q: "Quirky", a: "Peculiar / excéntrico", example: "She has a quirky style.", pronunciation: "ˈkwɜrki"},
+            {type: "Adjetivo", q: "Witty", a: "Ingenioso", example: "He's very witty.", pronunciation: "ˈwɪti"},
+            {type: "Adjetivo", q: "Cranky", a: "Irritable / malhumorado", example: "I'm a little cranky.", pronunciation: "ˈkræŋki"},
+            {type: "Adjetivo", q: "Sketchy", a: "Chungo / sospechoso", example: "This looks sketchy.", pronunciation: "ˈskɛtʃi"},
+            {type: "Adjetivo", q: "Swaggy", a: "Con estilo / presencia", example: "That's so swaggy!", pronunciation: "ˈswæɡi"},
+            {type: "Adjetivo", q: "Grounded", a: "Con los pies en la tierra", example: "He remains grounded.", pronunciation: "ˈɡraʊndɪd"},
+            {type: "Adjetivo", q: "Overwhelming", a: "Abrumador", example: "It's overwhelming.", pronunciation: "ˌoʊvərˈwɛlmɪŋ"},
+            {type: "Adjetivo", q: "Makeshift", a: "Improvisado / provisional", example: "A makeshift bed.", pronunciation: "ˈmeɪkˌʃɪft"},
+            {type: "Adjetivo", q: "Eerie", a: "Inquietante / escalofriante", example: "The silence was eerie.", pronunciation: "ˈɪri"},
+            {type: "Adjetivo", q: "Wary", a: "Cauteloso / prevenido", example: "I'm wary of strangers.", pronunciation: "ˈwɛri"},
+            {type: "Adjetivo", q: "Thorough", a: "Minucioso / exhaustivo", example: "A thorough review.", pronunciation: "ˈθɜroʊ"},
+            {type: "Adjetivo", q: "Staggering", a: "Asombroso / impresionante", example: "A staggering success.", pronunciation: "ˈstæɡərɪŋ"},
+            {type: "Adjetivo", q: "Daunting", a: "Desalentador / intimidante", example: "A daunting task.", pronunciation: "ˈdɔntɪŋ"},
+            {type: "Adjetivo", q: "Reckless", a: "Imprudente / temerario", example: "Reckless behavior.", pronunciation: "ˈrɛklɪs"},
+            {type: "Adjetivo", q: "Clumsy", a: "Torpe", example: "He's so clumsy.", pronunciation: "ˈklʌmzi"},
+            {type: "Adjetivo", q: "Gritty", a: "Valiente / con agallas", example: "A gritty guy.", pronunciation: "ˈɡrɪti"},
+            {type: "Adjetivo", q: "Shabby", a: "Desgastado / cutre", example: "A shabby apartment.", pronunciation: "ˈʃæbi"},
+            {type: "Adjetivo", q: "Crisp", a: "Nítido / fresco", example: "A crisp morning.", pronunciation: "krɪsp"},
+            {type: "Adjetivo", q: "Fluky", a: "De chiripa / casual", example: "That was fluky.", pronunciation: "ˈfluki"},
+            {type: "Adjetivo", q: "Edgy", a: "Provocador / tenso", example: "An edgy design.", pronunciation: "ˈɛdʒi"},
+            {type: "Adjetivo", q: "Gaudy", a: "Llamativo / de mal gusto", example: "Gaudy decorations.", pronunciation: "ˈɡɔdi"},
+            {type: "Adjetivo", q: "Petty", a: "Mezquino / insignificante", example: "Don't be petty.", pronunciation: "ˈpɛti"},
+            {type: "Adjetivo", q: "Blunt", a: "Directo / franco", example: "He's very blunt.", pronunciation: "blʌnt"},
+            {type: "Adjetivo", q: "Vague", a: "Vago / impreciso", example: "A vague answer.", pronunciation: "veɪɡ"},
+            {type: "Adjetivo", q: "Stunning", a: "Impresionante / deslumbrante", example: "A stunning view.", pronunciation: "ˈstʌnɪŋ"},
+            {type: "Adjetivo", q: "Crispy", a: "Crujiente", example: "Crispy bacon.", pronunciation: "ˈkrɪspi"},
+            {type: "Adjetivo", q: "Fierce", a: "Feroz / intenso", example: "Fierce competition.", pronunciation: "fɪrs"},
+            {type: "Adjetivo", q: "Flimsy", a: "Endeble / débil", example: "A flimsy excuse.", pronunciation: "ˈflɪmzi"},
+            {type: "Adjetivo", q: "Glitzy", a: "Ostentoso / reluciente", example: "A glitzy event.", pronunciation: "ˈɡlɪtsi"},
+            {type: "Adjetivo", q: "Goofy", a: "Tonto / divertido", example: "He's so goofy.", pronunciation: "ˈɡufi"},
+            {type: "Adjetivo", q: "Grumpy", a: "Gruñón", example: "Don't be grumpy.", pronunciation: "ˈɡrʌmpi"},
+            {type: "Adjetivo", q: "Harsh", a: "Duro / severo", example: "Harsh criticism.", pronunciation: "hɑrʃ"},
+            {type: "Adjetivo", q: "Hectic", a: "Frenético / agitado", example: "A hectic day.", pronunciation: "ˈhɛktɪk"},
+            {type: "Adjetivo", q: "Neat", a: "Ordenado / genial", example: "That's pretty neat!", pronunciation: "nit"},
+            {type: "Adjetivo", q: "Sassy", a: "Descarado / atrevido", example: "She's sassy.", pronunciation: "ˈsæsi"},
+            {type: "Adjetivo", q: "Shady", a: "Turbio / sospechoso", example: "A shady business.", pronunciation: "ˈʃeɪdi"},
+            {type: "Adjetivo", q: "Tacky", a: "Hortera / de mal gusto", example: "That's so tacky.", pronunciation: "ˈtæki"},
+        ];
+
+        // NIVEL 5 - Verbos importantes (40 cards)
+        const level5Cards = [
+            {type: "Verbo", q: "Heed", a: "Prestar atención / hacer caso", example: "Heed my advice.", pronunciation: "hid"},
+            {type: "Verbo", q: "Bide (my time)", a: "Esperar el momento adecuado", example: "I'm biding my time.", pronunciation: "baɪd"},
+            {type: "Verbo", q: "Thrive", a: "Prosperar", example: "The company is thriving.", pronunciation: "θraɪv"},
+            {type: "Verbo", q: "Strive", a: "Esforzarse", example: "I strive to improve.", pronunciation: "straɪv"},
+            {type: "Verbo", q: "Convey", a: "Transmitir / comunicar", example: "I want to convey my gratitude.", pronunciation: "kənˈveɪ"},
+            {type: "Verbo", q: "Sway", a: "Influenciar / persuadir", example: "He swayed the jury.", pronunciation: "sweɪ"},
+            {type: "Verbo", q: "Gauge", a: "Medir / evaluar", example: "Let's gauge the interest.", pronunciation: "ɡeɪdʒ"},
+            {type: "Verbo", q: "Muster", a: "Reunir / armarse de", example: "She mustered courage.", pronunciation: "ˈmʌstər"},
+            {type: "Verbo", q: "Vet", a: "Examinar / verificar", example: "We need to vet candidates.", pronunciation: "vɛt"},
+            {type: "Verbo", q: "Pinpoint", a: "Identificar con precisión", example: "We're pinpointing priorities.", pronunciation: "ˈpɪnˌpɔɪnt"},
+            {type: "Verbo", q: "Linger", a: "Demorarse / permanecer", example: "Don't linger too long.", pronunciation: "ˈlɪŋɡər"},
+            {type: "Verbo", q: "Outpace", a: "Superar / ir más rápido", example: "They outpaced competitors.", pronunciation: "aʊtˈpeɪs"},
+            {type: "Verbo", q: "Oust", a: "Expulsar / sacar del cargo", example: "They ousted the CEO.", pronunciation: "aʊst"},
+            {type: "Verbo", q: "Unravel", a: "Desenredar / desmoronarse", example: "Everything unraveled.", pronunciation: "ʌnˈrævəl"},
+            {type: "Verbo", q: "Fetch", a: "Ir a buscar / traer", example: "Can you fetch my coat?", pronunciation: "fɛtʃ"},
+            {type: "Verbo", q: "Yield", a: "Ceder / producir", example: "This yields good results.", pronunciation: "jild"},
+            {type: "Verbo", q: "Waive", a: "Renunciar a (un derecho)", example: "They waived the fee.", pronunciation: "weɪv"},
+            {type: "Verbo", q: "Hover", a: "Flotar / merodear", example: "The bird was hovering.", pronunciation: "ˈhʌvər"},
+            {type: "Verbo", q: "Forge", a: "Forjar / falsificar", example: "Forge a new path.", pronunciation: "fɔrdʒ"},
+            {type: "Verbo", q: "Cling", a: "Aferrarse", example: "Don't cling to the past.", pronunciation: "klɪŋ"},
+            {type: "Verbo", q: "Shrug", a: "Encogerse de hombros", example: "He just shrugged.", pronunciation: "ʃrʌɡ"},
+            {type: "Verbo", q: "Tread", a: "Pisar / caminar", example: "Tread carefully.", pronunciation: "trɛd"},
+            {type: "Verbo", q: "Parse", a: "Analizar / desmenuzar", example: "Let's parse this data.", pronunciation: "pɑrs"},
+            {type: "Verbo", q: "Dawdle", a: "Perder el tiempo / entretenerse", example: "Don't dawdle.", pronunciation: "ˈdɔdəl"},
+            {type: "Verbo", q: "Screw up", a: "Meter la pata / cagarla", example: "I really screwed up.", pronunciation: "skru ʌp"},
+            {type: "Verbo", q: "Mess up", a: "Estropear / arruinar", example: "Don't mess this up.", pronunciation: "mɛs ʌp"},
+            {type: "Verbo", q: "Bolted", a: "Salir corriendo", example: "He bolted from the room.", pronunciation: "ˈboʊltɪd"},
+            {type: "Verbo", q: "Shatter", a: "Destrozar / hacer añicos", example: "The glass shattered.", pronunciation: "ˈʃætər"},
+            {type: "Verbo", q: "Whine", a: "Quejarse lloriqueando", example: "Stop whining.", pronunciation: "waɪn"},
+            {type: "Verbo", q: "Bitch about", a: "Quejarse con mala leche", example: "Stop bitching about it.", pronunciation: "bɪtʃ əˈbaʊt"},
+            {type: "Verbo", q: "Brag", a: "Presumir / alardear", example: "He's always bragging.", pronunciation: "bræɡ"},
+            {type: "Verbo", q: "Lurk", a: "Acechar / merodear", example: "Someone is lurking.", pronunciation: "lɜrk"},
+            {type: "Verbo", q: "Loom", a: "Avecinarse / aparecer", example: "Disaster looms.", pronunciation: "lum"},
+            {type: "Verbo", q: "Spoil", a: "Estropear / mimar", example: "Don't spoil the surprise.", pronunciation: "spɔɪl"},
+            {type: "Verbo", q: "Stumble", a: "Tropezar", example: "I stumbled upon this.", pronunciation: "ˈstʌmbəl"},
+            {type: "Verbo", q: "Stab", a: "Apuñalar", example: "Don't stab me in the back.", pronunciation: "stæb"},
+            {type: "Verbo", q: "Fuss", a: "Hacer alboroto", example: "Don't make a fuss.", pronunciation: "fʌs"},
+            {type: "Verbo", q: "Nag", a: "Dar la lata / fastidiar", example: "Stop nagging me.", pronunciation: "næɡ"},
+            {type: "Verbo", q: "Preach", a: "Predicar / sermonear", example: "Don't preach to me.", pronunciation: "pritʃ"},
+            {type: "Verbo", q: "Rant", a: "Despotricar", example: "He went on a rant.", pronunciation: "rænt"},
+        ];
+
+        // NIVEL 6 - Sustantivos clave (40 cards)
+        const level6Cards = [
+            {type: "Sustantivo", q: "Gist", a: "Idea principal / meollo", example: "What's the gist?", pronunciation: "dʒɪst"},
+            {type: "Sustantivo", q: "Caveat", a: "Advertencia / salvedad", example: "There's one caveat.", pronunciation: "ˈkæviˌæt"},
+            {type: "Sustantivo", q: "Stint", a: "Temporada / periodo", example: "After a stint in consulting.", pronunciation: "stɪnt"},
+            {type: "Sustantivo", q: "Acumen", a: "Perspicacia / visión", example: "Business acumen.", pronunciation: "əˈkjumən"},
+            {type: "Sustantivo", q: "Latitude", a: "Margen / libertad", example: "He gives me latitude.", pronunciation: "ˈlætɪˌtud"},
+            {type: "Sustantivo", q: "Moat", a: "Ventaja competitiva duradera", example: "Their economic moat.", pronunciation: "moʊt"},
+            {type: "Sustantivo", q: "Crux", a: "Meollo / núcleo", example: "That's the crux.", pronunciation: "krʌks"},
+            {type: "Sustantivo", q: "Conundrum", a: "Problema confuso", example: "We faced a conundrum.", pronunciation: "kəˈnʌndrəm"},
+            {type: "Sustantivo", q: "Drawback", a: "Inconveniente / desventaja", example: "The main drawback is cost.", pronunciation: "ˈdrɔˌbæk"},
+            {type: "Sustantivo", q: "Pitfall", a: "Escollo / trampa", example: "Avoid common pitfalls.", pronunciation: "ˈpɪtˌfɔl"},
+            {type: "Sustantivo", q: "Setback", a: "Contratiempo / revés", example: "A major setback.", pronunciation: "ˈsɛtˌbæk"},
+            {type: "Sustantivo", q: "Bottleneck", a: "Cuello de botella", example: "There's a bottleneck.", pronunciation: "ˈbɑtəlˌnɛk"},
+            {type: "Sustantivo", q: "Aftermath", a: "Consecuencias", example: "In the aftermath.", pronunciation: "ˈæftərˌmæθ"},
+            {type: "Sustantivo", q: "Milestone", a: "Hito / logro importante", example: "A major milestone.", pronunciation: "ˈmaɪlˌstoʊn"},
+            {type: "Sustantivo", q: "Breakthrough", a: "Avance importante", example: "A scientific breakthrough.", pronunciation: "ˈbreɪkˌθru"},
+            {type: "Sustantivo", q: "Backbone", a: "Columna vertebral / base", example: "The backbone of society.", pronunciation: "ˈbækˌboʊn"},
+            {type: "Sustantivo", q: "Loophole", a: "Laguna legal / escapatoria", example: "Found a loophole.", pronunciation: "ˈlupˌhoʊl"},
+            {type: "Sustantivo", q: "Shortcoming", a: "Deficiencia / falta", example: "Address the shortcomings.", pronunciation: "ˈʃɔrtˌkʌmɪŋ"},
+            {type: "Sustantivo", q: "Uproar", a: "Alboroto / escándalo", example: "It caused an uproar.", pronunciation: "ˈʌpˌrɔr"},
+            {type: "Sustantivo", q: "Havoc", a: "Estragos / devastación", example: "It wreaked havoc.", pronunciation: "ˈhævək"},
+            {type: "Sustantivo", q: "Mayhem", a: "Caos / tumulto", example: "Complete mayhem.", pronunciation: "ˈmeɪˌhɛm"},
+            {type: "Sustantivo", q: "Culprit", a: "Culpable", example: "Who's the culprit?", pronunciation: "ˈkʌlprɪt"},
+            {type: "Sustantivo", q: "Trait", a: "Rasgo / característica", example: "A common trait.", pronunciation: "treɪt"},
+            {type: "Sustantivo", q: "Knack", a: "Don / habilidad especial", example: "She has a knack for it.", pronunciation: "næk"},
+            {type: "Sustantivo", q: "Hunch", a: "Corazonada / intuición", example: "I have a hunch.", pronunciation: "hʌntʃ"},
+            {type: "Sustantivo", q: "Ordeal", a: "Calvario / experiencia terrible", example: "What an ordeal!", pronunciation: "ɔrˈdil"},
+            {type: "Sustantivo", q: "Perk", a: "Beneficio / ventaja", example: "Job perks.", pronunciation: "pɜrk"},
+            {type: "Sustantivo", q: "Remedy", a: "Remedio / solución", example: "A quick remedy.", pronunciation: "ˈrɛmədi"},
+            {type: "Sustantivo", q: "Rig", a: "Equipo / aparato / montaje", example: "What's this rig?", pronunciation: "rɪɡ"},
+            {type: "Sustantivo", q: "Streak", a: "Racha", example: "On a winning streak.", pronunciation: "strik"},
+            {type: "Sustantivo", q: "Woes", a: "Penas / problemas", example: "Economic woes.", pronunciation: "woʊz"},
+            {type: "Sustantivo", q: "Bliss", a: "Dicha / felicidad total", example: "Pure bliss.", pronunciation: "blɪs"},
+            {type: "Sustantivo", q: "Debris", a: "Escombros / restos", example: "Clear the debris.", pronunciation: "dəˈbri"},
+            {type: "Sustantivo", q: "Clutter", a: "Desorden / trastos", example: "Too much clutter.", pronunciation: "ˈklʌtər"},
+            {type: "Sustantivo", q: "Hassle", a: "Molestia / problema", example: "What a hassle!", pronunciation: "ˈhæsəl"},
+            {type: "Sustantivo", q: "Outburst", a: "Explosión / arrebato", example: "An emotional outburst.", pronunciation: "ˈaʊtˌbɜrst"},
+            {type: "Sustantivo", q: "Restraint", a: "Restricción / autocontrol", example: "Show restraint.", pronunciation: "rɪˈstreɪnt"},
+            {type: "Sustantivo", q: "Grudge", a: "Rencor / resentimiento", example: "Hold a grudge.", pronunciation: "ɡrʌdʒ"},
+            {type: "Sustantivo", q: "Deed", a: "Acción / hecho", example: "Good deeds.", pronunciation: "did"},
+            {type: "Sustantivo", q: "Grit", a: "Determinación / valentía", example: "She has grit.", pronunciation: "ɡrɪt"},
+        ];
+
+        // NIVEL 7 - Expresiones coloquiales y slang (40 cards)
+        const level7Cards = [
+            {type: "Expresión", q: "Spill the tea", a: "Cuéntame los cotilleos", example: "Come on, spill the tea!", pronunciation: "spɪl ðə ti"},
+            {type: "Expresión", q: "Wing it", a: "Improvisar", example: "I'll just wing it.", pronunciation: "wɪŋ ɪt"},
+            {type: "Expresión", q: "No-brainer", a: "Algo obvio", example: "It's a no-brainer.", pronunciation: "noʊ-ˈbreɪnər"},
+            {type: "Expresión", q: "Have a blast", a: "Pasarlo increíble", example: "We had a blast!", pronunciation: "hæv ə blæst"},
+            {type: "Expresión", q: "Jog his memory", a: "Refrescarle la memoria", example: "This might jog your memory.", pronunciation: "dʒɑɡ hɪz ˈmɛməri"},
+            {type: "Expresión", q: "To be floored", a: "Estar desconcertado", example: "I was totally floored.", pronunciation: "tu bi flɔrd"},
+            {type: "Expresión", q: "Dealt a blow", a: "Asestó un golpe", example: "It dealt a blow to morale.", pronunciation: "dɛlt ə bloʊ"},
+            {type: "Expresión", q: "Go bananas", a: "Volverse loco / enfadarse", example: "He went bananas!", pronunciation: "ɡoʊ bəˈnænəz"},
+            {type: "Expresión", q: "Go nuts", a: "Volverse loco", example: "Don't go nuts.", pronunciation: "ɡoʊ nʌts"},
+            {type: "Expresión", q: "Easy peasy", a: "Pan comido", example: "That was easy peasy.", pronunciation: "ˈizi ˈpizi"},
+            {type: "Expresión", q: "Piece of cake", a: "Muy fácil", example: "It's a piece of cake.", pronunciation: "pis əv keɪk"},
+            {type: "Expresión", q: "Walk in the park", a: "Algo muy fácil", example: "It's a walk in the park.", pronunciation: "wɔk ɪn ðə pɑrk"},
+            {type: "Expresión", q: "Hit the sack", a: "Irse a la cama", example: "I'm gonna hit the sack.", pronunciation: "hɪt ðə sæk"},
+            {type: "Expresión", q: "Under the weather", a: "Enfermo / indispuesto", example: "I'm feeling under the weather.", pronunciation: "ˈʌndər ðə ˈwɛðər"},
+            {type: "Expresión", q: "On cloud nine", a: "En las nubes / muy feliz", example: "She's on cloud nine.", pronunciation: "ɑn klaʊd naɪn"},
+            {type: "Expresión", q: "Break a leg", a: "Buena suerte", example: "Break a leg tonight!", pronunciation: "breɪk ə lɛɡ"},
+            {type: "Expresión", q: "Costs an arm and a leg", a: "Costar un ojo de la cara", example: "It costs an arm and a leg.", pronunciation: "kɔsts ən ɑrm ænd ə lɛɡ"},
+            {type: "Expresión", q: "Bite off more than you can chew", a: "Abarcar más de lo que puedes", example: "Don't bite off more than you can chew.", pronunciation: "baɪt ɔf mɔr ðæn ju kæn tʃu"},
+            {type: "Expresión", q: "Get cold feet", a: "Acobardarse", example: "He got cold feet.", pronunciation: "ɡɛt koʊld fit"},
+            {type: "Expresión", q: "Kick the bucket", a: "Estirar la pata / morir", example: "He kicked the bucket.", pronunciation: "kɪk ðə ˈbʌkɪt"},
+            {type: "Expresión", q: "Spill the beans", a: "Soltar la sopa / revelar secreto", example: "Don't spill the beans.", pronunciation: "spɪl ðə binz"},
+            {type: "Expresión", q: "The tip of the iceberg", a: "La punta del iceberg", example: "This is just the tip of the iceberg.", pronunciation: "ðə tɪp əv ði ˈaɪsˌbɜrɡ"},
+            {type: "Expresión", q: "Cry over spilled milk", a: "Llorar sobre la leche derramada", example: "No use crying over spilled milk.", pronunciation: "kraɪ ˈoʊvər spɪld mɪlk"},
+            {type: "Expresión", q: "The best of both worlds", a: "Lo mejor de ambos mundos", example: "You get the best of both worlds.", pronunciation: "ðə bɛst əv boʊθ wɜrldz"},
+            {type: "Expresión", q: "Once in a blue moon", a: "De vez en cuando / muy raramente", example: "I see him once in a blue moon.", pronunciation: "wʌns ɪn ə blu mun"},
+            {type: "Expresión", q: "A blessing in disguise", a: "Una bendición disfrazada", example: "It was a blessing in disguise.", pronunciation: "ə ˈblɛsɪŋ ɪn dɪsˈɡaɪz"},
+            {type: "Expresión", q: "Speak of the devil", a: "Hablando del rey de Roma", example: "Speak of the devil, here he is!", pronunciation: "spik əv ðə ˈdɛvəl"},
+            {type: "Expresión", q: "The whole nine yards", a: "Todo completo / hasta el final", example: "We went the whole nine yards.", pronunciation: "ðə hoʊl naɪn jɑrdz"},
+            {type: "Expresión", q: "A dime a dozen", a: "Muy común / barato", example: "Those are a dime a dozen.", pronunciation: "ə daɪm ə ˈdʌzən"},
+            {type: "Expresión", q: "Beat around the bush", a: "Andarse por las ramas", example: "Stop beating around the bush.", pronunciation: "bit əˈraʊnd ðə bʊʃ"},
+            {type: "Expresión", q: "Hit the books", a: "Ponerse a estudiar", example: "I need to hit the books.", pronunciation: "hɪt ðə bʊks"},
+            {type: "Expresión", q: "Let the cat out of the bag", a: "Revelar un secreto", example: "Who let the cat out of the bag?", pronunciation: "lɛt ðə kæt aʊt əv ðə bæɡ"},
+            {type: "Expresión", q: "Miss the boat", a: "Perder la oportunidad", example: "Don't miss the boat.", pronunciation: "mɪs ðə boʊt"},
+            {type: "Expresión", q: "Pull someone's leg", a: "Tomarle el pelo", example: "I'm just pulling your leg.", pronunciation: "pʊl ˈsʌmwʌnz lɛɡ"},
+            {type: "Expresión", q: "See eye to eye", a: "Estar de acuerdo", example: "We don't see eye to eye.", pronunciation: "si aɪ tu aɪ"},
+            {type: "Expresión", q: "Steal someone's thunder", a: "Robar el protagonismo", example: "Don't steal my thunder.", pronunciation: "stil ˈsʌmwʌnz ˈθʌndər"},
+            {type: "Expresión", q: "Through thick and thin", a: "Contra viento y marea", example: "Friends through thick and thin.", pronunciation: "θru θɪk ænd θɪn"},
+            {type: "Expresión", q: "You can say that again", a: "Lo has dicho / totalmente de acuerdo", example: "You can say that again!", pronunciation: "ju kæn seɪ ðæt əˈɡɛn"},
+            {type: "Expresión", q: "Your guess is as good as mine", a: "No tengo ni idea", example: "Your guess is as good as mine.", pronunciation: "jʊr ɡɛs ɪz æz ɡʊd æz maɪn"},
+            {type: "Expresión", q: "Off the hook", a: "Libre de responsabilidad", example: "You're off the hook.", pronunciation: "ɔf ðə hʊk"},
+        ];
+
+        // NIVEL 8 - Expresiones de tiempo y contexto (30 cards)
+        const level8Cards = [
+            {type: "Tiempo", q: "In hindsight", a: "En retrospectiva", example: "In hindsight, that was wrong.", pronunciation: "ɪn ˈhaɪnˌsaɪt"},
+            {type: "Tiempo", q: "Every now and then", a: "De vez en cuando", example: "I visit every now and then.", pronunciation: "ˈɛvri naʊ ænd ðɛn"},
+            {type: "Tiempo", q: "From the get go", a: "Desde el principio", example: "I knew from the get go.", pronunciation: "frʌm ðə ɡɛt ɡoʊ"},
+            {type: "Tiempo", q: "Down the road", a: "Más adelante", example: "We'll deal with it down the road.", pronunciation: "daʊn ðə roʊd"},
+            {type: "Tiempo", q: "At stake", a: "En juego", example: "A lot is at stake.", pronunciation: "æt steɪk"},
+            {type: "Tiempo", q: "As of now", a: "A partir de ahora", example: "As of now, we're closed.", pronunciation: "æz əv naʊ"},
+            {type: "Tiempo", q: "For the time being", a: "Por el momento", example: "For the time being, wait.", pronunciation: "fɔr ðə taɪm ˈbiɪŋ"},
+            {type: "Tiempo", q: "In due course", a: "A su debido tiempo", example: "You'll know in due course.", pronunciation: "ɪn du kɔrs"},
+            {type: "Tiempo", q: "In the long run", a: "A la larga", example: "It'll pay off in the long run.", pronunciation: "ɪn ðə lɔŋ rʌn"},
+            {type: "Tiempo", q: "Sooner or later", a: "Tarde o temprano", example: "You'll find out sooner or later.", pronunciation: "ˈsunər ɔr ˈleɪtər"},
+            {type: "Expresión", q: "Regardless of", a: "Independientemente de", example: "Regardless of the cost.", pronunciation: "rɪˈɡɑrdlɪs əv"},
+            {type: "Expresión", q: "By hook or by crook", a: "Por las buenas o las malas", example: "I'll get it by hook or by crook.", pronunciation: "baɪ hʊk ɔr baɪ krʊk"},
+            {type: "Expresión", q: "Come hell or high water", a: "Pase lo que pase", example: "I'll be there, come hell or high water.", pronunciation: "kʌm hɛl ɔr haɪ ˈwɔtər"},
+            {type: "Expresión", q: "For the sake of", a: "Por el bien de", example: "For the sake of peace.", pronunciation: "fɔr ðə seɪk əv"},
+            {type: "Expresión", q: "To my relief", a: "Para mi alivio", example: "To my relief, he agreed.", pronunciation: "tu maɪ rɪˈlif"},
+            {type: "Expresión", q: "To some extent", a: "Hasta cierto punto", example: "That's true to some extent.", pronunciation: "tu sʌm ɪkˈstɛnt"},
+            {type: "Expresión", q: "As far as I'm concerned", a: "En lo que a mí respecta", example: "As far as I'm concerned, it's fine.", pronunciation: "æz fɑr æz aɪm kənˈsɜrnd"},
+            {type: "Expresión", q: "That being said", a: "Dicho esto", example: "That being said, we should wait.", pronunciation: "ðæt ˈbiɪŋ sɛd"},
+            {type: "Expresión", q: "All things considered", a: "Teniendo todo en cuenta", example: "All things considered, it's good.", pronunciation: "ɔl θɪŋz kənˈsɪdərd"},
+            {type: "Expresión", q: "For what it's worth", a: "Por lo que vale", example: "For what it's worth, I agree.", pronunciation: "fɔr wʌt ɪts wɜrθ"},
+            {type: "Expresión", q: "At the end of the day", a: "Al fin y al cabo", example: "At the end of the day, it matters.", pronunciation: "æt ði ɛnd əv ðə deɪ"},
+            {type: "Expresión", q: "By the same token", a: "Por la misma razón", example: "By the same token, we should wait.", pronunciation: "baɪ ðə seɪm ˈtoʊkən"},
+            {type: "Expresión", q: "On a side note", a: "Como nota al margen", example: "On a side note, I'm leaving.", pronunciation: "ɑn ə saɪd noʊt"},
+            {type: "Expresión", q: "To cut a long story short", a: "Para abreviar", example: "To cut a long story short, we won.", pronunciation: "tu kʌt ə lɔŋ ˈstɔri ʃɔrt"},
+            {type: "Expresión", q: "Long story short", a: "En resumen", example: "Long story short, I survived.", pronunciation: "lɔŋ ˈstɔri ʃɔrt"},
+            {type: "Expresión", q: "In a nutshell", a: "En pocas palabras", example: "That's it in a nutshell.", pronunciation: "ɪn ə ˈnʌtˌʃɛl"},
+            {type: "Expresión", q: "To make a long story short", a: "Para resumir", example: "To make a long story short, no.", pronunciation: "tu meɪk ə lɔŋ ˈstɔri ʃɔrt"},
+            {type: "Expresión", q: "On second thought", a: "Pensándolo mejor", example: "On second thought, I'll stay.", pronunciation: "ɑn ˈsɛkənd θɔt"},
+            {type: "Expresión", q: "Having said that", a: "Habiendo dicho eso", example: "Having said that, I'll try.", pronunciation: "ˈhævɪŋ sɛd ðæt"},
+            {type: "Expresión", q: "Truth be told", a: "A decir verdad", example: "Truth be told, I'm nervous.", pronunciation: "truθ bi toʊld"},
+        ];
+
+        // NIVEL 9 - Slang fuerte & expresiones coloquiales nuevas (50 cards)
+        const level9Cards = [
+            {type: "Slang", q: "GTFO", a: "Get the fuck out / Lárgate ya", example: "GTFO, I can't believe you said that.", pronunciation: "dʒi ti ɛf oʊ"},
+            {type: "Slang", q: "STFU", a: "Shut the fuck up / Cállate la boca", example: "STFU and listen!", pronunciation: "ɛs ti ɛf ju"},
+            {type: "Slang", q: "IDGAF", a: "I don't give a fuck / Me importa un carajo", example: "IDGAF what they think.", pronunciation: "aɪ di dʒi eɪ ɛf"},
+            {type: "Slang", q: "For fuck's sake", a: "Por el amor de Dios / Joder", example: "For fuck's sake, pay attention!", pronunciation: "fɔr fʌks seɪk"},
+            {type: "Slang", q: "That's fucked up", a: "Eso es muy cruel / muy jodido", example: "They lied to your face? That's fucked up.", pronunciation: "ðæts fʌkt ʌp"},
+            {type: "Slang", q: "That's messed up", a: "Qué mal / qué feo", example: "They didn't tell you? That's messed up.", pronunciation: "ðæts mɛst ʌp"},
+            {type: "Slang", q: "Shitting your pants", a: "Cagarse de miedo", example: "He was shitting his pants before the presentation.", pronunciation: "ˈʃɪtɪŋ jʊr pænts"},
+            {type: "Slang", q: "To be bricking it", a: "Estar acojonado / cagado de miedo", example: "I was bricking it before the exam.", pronunciation: "tu bi ˈbrɪkɪŋ ɪt"},
+            {type: "Slang", q: "Nothing burger", a: "Mucho ruido y pocas nueces", example: "The scandal turned out to be a nothing burger.", pronunciation: "ˈnʌθɪŋ ˈbɜrɡər"},
+            {type: "Slang", q: "That's pretty wank (UK)", a: "Muy malo / cutre / decepcionante", example: "The movie was pretty wank.", pronunciation: "ðæts ˈprɪti wæŋk"},
+            {type: "Slang", q: "Good riddance", a: "Menos mal que se fue / ya era hora", example: "He finally left – good riddance!", pronunciation: "ɡʊd ˈrɪdəns"},
+            {type: "Slang", q: "Don't be a prick", a: "No seas idiota / cabrón", example: "Don't be a prick, help him out.", pronunciation: "doʊnt bi ə prɪk"},
+            {type: "Slang", q: "Ritz and glitz", a: "Lujo llamativo y ostentoso", example: "All that ritz and glitz doesn't impress me.", pronunciation: "rɪts ænd ɡlɪts"},
+            {type: "Slang", q: "Going rogue", a: "Actuar sin seguir órdenes / por libre", example: "The AI went rogue.", pronunciation: "ˈɡoʊɪŋ roʊɡ"},
+            {type: "Slang", q: "Got wrecked", a: "Ser destrozado / arruinado", example: "He got wrecked in the crypto crash.", pronunciation: "ɡɑt rɛkt"},
+            {type: "Slang", q: "Hands down", a: "Sin discusión / sin duda", example: "This is hands down the best pizza.", pronunciation: "hændz daʊn"},
+            {type: "Slang", q: "Douchebag / douche", a: "Chulo / gilipollas engreído", example: "That guy is such a douchebag.", pronunciation: "ˈduʃˌbæɡ"},
+            {type: "Slang", q: "Scumbag", a: "Canalla / escoria", example: "That scumbag stole from his own friends.", pronunciation: "ˈskʌmˌbæɡ"},
+            {type: "Slang", q: "Fucking baller", a: "Tremendamente exitoso / impresionante", example: "That CEO is a fucking baller.", pronunciation: "ˈfʌkɪŋ ˈbɔlər"},
+            {type: "Slang", q: "Low-key", a: "Discretamente / en el fondo", example: "I low-key love that song.", pronunciation: "loʊ ki"},
+            {type: "Slang", q: "Cringe", a: "Vergüenza ajena / lamentable", example: "This video is so cringe.", pronunciation: "krɪndʒ"},
+            {type: "Slang", q: "Based", a: "Auténtico / sin miedo a su opinión", example: "That take was based.", pronunciation: "beɪst"},
+            {type: "Slang", q: "TL;DR", a: "Demasiado largo, no lo leí / resumen", example: "TL;DR: it was a disaster.", pronunciation: "ti ɛl di ɑr"},
+            {type: "Slang", q: "Icky", a: "Asqueroso / da grimita", example: "This feels icky.", pronunciation: "ˈɪki"},
+            {type: "Slang", q: "Wackadoodle", a: "Disparatado / muy loco", example: "That conspiracy theory is wackadoodle.", pronunciation: "ˈwækəˌdudəl"},
+            {type: "Slang", q: "Swag / Swagger", a: "Estilo / confianza / presencia", example: "He walked in with swagger.", pronunciation: "swæɡ / ˈswæɡər"},
+            {type: "Slang", q: "OG (Original Gangster)", a: "El original / auténtico / excepcional", example: "He's the OG of street art.", pronunciation: "oʊ dʒi"},
+            {type: "Slang", q: "Loosey-goosey", a: "Muy relajado / sin estructura", example: "He's loosey-goosey before meetings.", pronunciation: "ˈlusi ˈɡusi"},
+            {type: "Slang", q: "Ish", a: "Más o menos", example: "Are you ready? Kind of-ish.", pronunciation: "ɪʃ"},
+            {type: "Slang", q: "I'm screwed", a: "Estoy jodido", example: "I forgot the presentation. I'm screwed.", pronunciation: "aɪm skrud"},
+            {type: "Slang", q: "They screwed me over", a: "Me jodieron / me traicionaron", example: "The company screwed me over.", pronunciation: "ðeɪ skrud mi ˈoʊvər"},
+            {type: "Slang", q: "I'm fuming", a: "Estoy furioso / echando humo", example: "I'm fuming with what he did.", pronunciation: "aɪm ˈfjumɪŋ"},
+            {type: "Slang", q: "What a fuss", a: "Qué escándalo / qué alboroto", example: "What a fuss over nothing.", pronunciation: "wʌt ə fʌs"},
+            {type: "Slang", q: "Oversharing", a: "Compartir demasiado / decir más de lo necesario", example: "Sorry, I'm oversharing.", pronunciation: "ˈoʊvərˌʃɛrɪŋ"},
+            {type: "Slang", q: "Let's roll", a: "Vámonos / en marcha", example: "Everyone ready? Let's roll!", pronunciation: "lɛts roʊl"},
+            {type: "Slang", q: "Grizzly shit", a: "Algo muy heavy / muy bruto", example: "That accident was some grizzly shit.", pronunciation: "ˈɡrɪzli ʃɪt"},
+            {type: "Slang", q: "Go cold turkey", a: "Dejarlo de golpe / sin reducción gradual", example: "He went cold turkey off cigarettes.", pronunciation: "ɡoʊ koʊld ˈtɜrki"},
+            {type: "Slang", q: "Lollapalooza", a: "Extraordinario / fuera de lo común", example: "That performance was a real lollapalooza.", pronunciation: "ˌlɑləpəˈluzə"},
+            {type: "Slang", q: "Shotgun! (I call shotgun)", a: "Me pido el asiento delante", example: "Shotgun! I'm sitting in front.", pronunciation: "ˈʃɑtˌɡʌn"},
+            {type: "Slang", q: "Honky-tonk", a: "Bar de country ruidoso / piano desafinado", example: "We ended up in some honky-tonk bar.", pronunciation: "ˈhɑŋki tɑŋk"},
+            {type: "Slang", q: "Pretty darn", a: "Bastante / muy (suaviza damn)", example: "That's pretty darn good.", pronunciation: "ˈprɪti dɑrn"},
+            {type: "Slang", q: "You nailed it", a: "Lo conseguiste / lo clavaste", example: "That presentation? You nailed it.", pronunciation: "ju neɪld ɪt"},
+            {type: "Slang", q: "I don't give a hoot", a: "No me importa en absoluto", example: "I don't give a hoot about their opinion.", pronunciation: "aɪ doʊnt ɡɪv ə hut"},
+            {type: "Slang", q: "I don't give a toss", a: "Me importa un carajo (UK)", example: "I don't give a toss what they say.", pronunciation: "aɪ doʊnt ɡɪv ə tɔs"},
+            {type: "Slang", q: "Ain't steered you wrong", a: "Nunca te he fallado / siempre te guié bien", example: "I ain't steered you wrong yet, have I?", pronunciation: "eɪnt stɪrd ju rɔŋ"},
+            {type: "Slang", q: "Just a fluke", a: "Pura casualidad / de chiripa", example: "His win wasn't skill, it was just a fluke.", pronunciation: "dʒʌst ə fluk"},
+            {type: "Slang", q: "Hustle vs Hassle", a: "Hustle: currárselo / Hassle: molestia o lío", example: "The daily hustle is a hassle sometimes.", pronunciation: "ˈhʌsəl / ˈhæsəl"},
+            {type: "Slang", q: "A hell of a story", a: "Una historia increíble / impresionante", example: "That's a hell of a story.", pronunciation: "ə hɛl əv ə ˈstɔri"},
+            {type: "Slang", q: "No biggie", a: "No es para tanto / sin problema", example: "Sorry I'm late. – No biggie.", pronunciation: "noʊ ˈbɪɡi"},
+            {type: "Slang", q: "Spill the beans / Spill the tea", a: "Soltar la sopa / contar los cotilleos", example: "Come on, spill the tea!", pronunciation: "spɪl ðə bɪnz / ti"},
+        ];
+
+        // NIVEL 10 - Vocabulario avanzado (verbos y sustantivos nuevos) (50 cards)
+        const level10Cards = [
+            {type: "Verbo", q: "Thwart", a: "Frustrar / impedir / bloquear", example: "They thwarted the plan.", pronunciation: "θwɔrt"},
+            {type: "Verbo", q: "Encroach on", a: "Invadir espacio / autoridad o tiempo", example: "Don't encroach on my privacy.", pronunciation: "ɪnˈkroʊtʃ ɑn"},
+            {type: "Verbo", q: "Percolate", a: "Filtrarse / extenderse lentamente", example: "The idea percolated through the team.", pronunciation: "ˈpɜrkəˌleɪt"},
+            {type: "Verbo", q: "Elicit", a: "Provocar / obtener una respuesta", example: "The teacher elicited answers from students.", pronunciation: "ɪˈlɪsɪt"},
+            {type: "Verbo", q: "Entice", a: "Atraer / tentar / seducir (nunca agresivo)", example: "The offer enticed many candidates.", pronunciation: "ɪnˈtaɪs"},
+            {type: "Verbo", q: "Upend", a: "Voltear / trastocar / poner boca abajo", example: "AI is upending the automotive industry.", pronunciation: "ʌpˈɛnd"},
+            {type: "Verbo", q: "Squander", a: "Malgastar / desperdiciar / tirar por la borda", example: "Don't squander this opportunity.", pronunciation: "ˈskwɑndər"},
+            {type: "Verbo", q: "Disavow", a: "Rechazar / desmarcarse / renegar de", example: "The company disavowed the statement.", pronunciation: "ˌdɪsəˈvaʊ"},
+            {type: "Verbo", q: "Impersonate", a: "Suplantar / hacerse pasar por", example: "Someone is impersonating you online.", pronunciation: "ɪmˈpɜrsəˌneɪt"},
+            {type: "Verbo", q: "Poach (someone)", a: "Robar empleados o clientes", example: "The competitor poached our best engineer.", pronunciation: "poʊtʃ"},
+            {type: "Verbo", q: "Overhaul", a: "Reparar / reformar a fondo", example: "They're overhauling the entire system.", pronunciation: "ˈoʊvərˌhɔl"},
+            {type: "Verbo", q: "Dodge (arrest)", a: "Evitar / esquivar", example: "He's been dodging arrest for months.", pronunciation: "dɑdʒ"},
+            {type: "Verbo", q: "Haul", a: "Arrastrar / transportar algo pesado", example: "We had to haul it all the way upstairs.", pronunciation: "hɔl"},
+            {type: "Verbo", q: "Tease", a: "Burlarse / provocar / molestar", example: "Don't tease him about that.", pronunciation: "tiz"},
+            {type: "Verbo", q: "To table something (USA)", a: "Posponer un tema (EE.UU.) / Presentarlo (UK)", example: "Let's table this discussion for now.", pronunciation: "teɪbəl"},
+            {type: "Verbo", q: "Frown upon", a: "Desaprobar / no gustar", example: "They frown upon casual dress here.", pronunciation: "fraʊn əˈpɑn"},
+            {type: "Verbo", q: "Prey upon", a: "Aprovecharse de / abusar de la vulnerabilidad", example: "Scammers prey upon the elderly.", pronunciation: "preɪ əˈpɑn"},
+            {type: "Verbo", q: "Wring (havoc)", a: "Causar estragos", example: "The storm wreaked havoc on the coast.", pronunciation: "rik hævək"},
+            {type: "Verbo", q: "Birth (figurado)", a: "Dar a luz / originar / crear", example: "She birthed a new movement.", pronunciation: "bɜrθ"},
+            {type: "Verbo", q: "Draw (energía)", a: "Consumir / extraer energía de una fuente", example: "The data center is drawing 50 megawatts.", pronunciation: "drɔ"},
+            {type: "Verbo", q: "Lull into", a: "Adormecer / bajar la guardia", example: "Don't be lulled into a false sense of security.", pronunciation: "lʌl ˈɪntu"},
+            {type: "Verbo", q: "Toss (something)", a: "Lanzar / tirar casualmente", example: "He tossed his keys on the table.", pronunciation: "tɔs"},
+            {type: "Verbo", q: "Chuck it", a: "Tirarlo / lanzarlo (informal)", example: "Just chuck it in the bin.", pronunciation: "tʃʌk ɪt"},
+            {type: "Verbo", q: "Weigh in", a: "Dar su opinión / intervenir", example: "I don't need to weigh in on this.", pronunciation: "weɪ ɪn"},
+            {type: "Verbo", q: "Jot down", a: "Anotar brevemente / apuntar", example: "Let me jot that down.", pronunciation: "dʒɑt daʊn"},
+            {type: "Sustantivo", q: "Upheaval", a: "Trastorno / agitación / cambio brusco", example: "The upheaval of moving countries.", pronunciation: "ʌpˈhivəl"},
+            {type: "Sustantivo", q: "Tug-of-war", a: "Tira y afloja", example: "It's a constant tug-of-war.", pronunciation: "ˈtʌɡ əv wɔr"},
+            {type: "Sustantivo", q: "Hotbed", a: "Foco / caldo de cultivo", example: "This city is a hotbed of innovation.", pronunciation: "ˈhɑtˌbɛd"},
+            {type: "Sustantivo", q: "Outcast", a: "Marginado / excluido", example: "He always felt like an outcast.", pronunciation: "ˈaʊtˌkæst"},
+            {type: "Sustantivo", q: "Fool's errand", a: "Tarea sin sentido que no va a funcionar", example: "This is a fool's errand.", pronunciation: "fulz ˈɛrənd"},
+            {type: "Sustantivo", q: "Yardstick", a: "Criterio de comparación / referencia", example: "This is the yardstick by which others are measured.", pronunciation: "ˈjɑrdˌstɪk"},
+            {type: "Sustantivo", q: "Watershed moment", a: "Punto de inflexión", example: "AlphaGo was a watershed moment in AI.", pronunciation: "ˈwɔtərˌʃɛd ˈmoʊmənt"},
+            {type: "Sustantivo", q: "Taint", a: "Mancha / corrupción", example: "The scandal tainted his reputation.", pronunciation: "teɪnt"},
+            {type: "Sustantivo", q: "Blunder", a: "Metedura de pata / error grande y llamativo", example: "That was a major blunder.", pronunciation: "ˈblʌndər"},
+            {type: "Sustantivo", q: "Upheld", a: "Confirmado / mantenido como válido", example: "The ruling was upheld by the court.", pronunciation: "ʌpˈhɛld"},
+            {type: "Sustantivo", q: "Drawdown", a: "Caída / retroceso / pérdida desde el máximo", example: "The portfolio had a 20% drawdown.", pronunciation: "ˈdrɔˌdaʊn"},
+            {type: "Sustantivo", q: "Snag", a: "Obstáculo imprevisto / problema que engancha", example: "We hit a snag in the project.", pronunciation: "snæɡ"},
+            {type: "Sustantivo", q: "Tenet", a: "Principio fundamental / dogma", example: "An essential tenet of the strategy.", pronunciation: "ˈtɛnɪt"},
+            {type: "Sustantivo", q: "Pundit", a: "Experto / analista / comentarista", example: "Political pundits were divided.", pronunciation: "ˈpʌndɪt"},
+            {type: "Sustantivo", q: "Hoax", a: "Engaño / bulo / farsa", example: "The viral story was a hoax.", pronunciation: "hoʊks"},
+            {type: "Sustantivo", q: "Tell (señal involuntaria)", a: "Gesto que delata / tic que traiciona", example: "His tell is touching his nose when he lies.", pronunciation: "tɛl"},
+            {type: "Sustantivo", q: "Deterrence", a: "Disuasión", example: "Nuclear deterrence is complex.", pronunciation: "dɪˈtɛrəns"},
+            {type: "Sustantivo", q: "Scalp (político)", a: "Trofeo de guerra / victoria simbólica", example: "The media wanted a scalp.", pronunciation: "skælp"},
+            {type: "Sustantivo", q: "Outburst", a: "Estallido / explosión repentina de emoción", example: "An outburst of anger in the meeting.", pronunciation: "ˈaʊtˌbɜrst"},
+            {type: "Sustantivo", q: "Moat (negocios)", a: "Ventaja competitiva duradera", example: "What's their economic moat?", pronunciation: "moʊt"},
+            {type: "Sustantivo", q: "Tailgater", a: "Conductor pegado al culo / o fan que hace fiesta en el parking", example: "There was a tailgater right behind me.", pronunciation: "ˈteɪlˌɡeɪtər"},
+            {type: "Sustantivo", q: "Grind / Grinder", a: "Currante incansable / trabajo duro sin pausa", example: "You have the grind, I have the vision.", pronunciation: "ɡraɪnd / ˈɡraɪndər"},
+            {type: "Sustantivo", q: "Agency (tener)", a: "Capacidad real de decidir y actuar", example: "Employees need to have agency.", pronunciation: "ˈeɪdʒənsi"},
+            {type: "Sustantivo", q: "Agility / Scrappy", a: "Agilidad / Soluciones con garra y pocos recursos", example: "Startups use scrappy ways to grow.", pronunciation: "ˈskræpi"},
+            {type: "Sustantivo", q: "Yearning", a: "Anhelo profundo / deseo combinado con dolor emocional", example: "A deep yearning for connection.", pronunciation: "ˈjɜrnɪŋ"},
+            {type: "Sustantivo", q: "Slack (dar margen)", a: "Holgura / margen / tolerancia", example: "Cut me some slack, I'm new here.", pronunciation: "slæk"},
+        ];
+
+        // NIVEL 11 - Expresiones, adjetivos y pronunciación avanzada (50 cards)
+        const level11Cards = [
+            {type: "Expresión", q: "Buckle up", a: "Prepárate / abróchate el cinturón", example: "Buckle up, this meeting is going to be long.", pronunciation: "ˈbʌkəl ʌp"},
+            {type: "Expresión", q: "Off the top of my head", a: "Sin pensarlo mucho / a bote pronto", example: "Off the top of my head, I can name five.", pronunciation: "ɔf ðə tɑp əv maɪ hɛd"},
+            {type: "Expresión", q: "All done and dusted", a: "Todo terminado y resuelto por completo", example: "The project is all done and dusted.", pronunciation: "ɔl dʌn ænd ˈdʌstɪd"},
+            {type: "Expresión", q: "Above my pay grade", a: "Está por encima de mis responsabilidades", example: "That decision is above my pay grade.", pronunciation: "əˈbʌv maɪ peɪ ɡreɪd"},
+            {type: "Expresión", q: "That is out of the question", a: "No es planteable / imposible", example: "Quitting now is out of the question.", pronunciation: "ðæt ɪz aʊt əv ðə ˈkwɛstʃən"},
+            {type: "Expresión", q: "You know the drill", a: "Ya sabes cómo funciona / conoces las normas", example: "Line up quietly – you know the drill.", pronunciation: "ju noʊ ðə drɪl"},
+            {type: "Expresión", q: "Feel like you're in a rut", a: "Sentirse atascado / estancado", example: "I feel like I'm in a rut lately.", pronunciation: "fil laɪk jʊr ɪn ə rʌt"},
+            {type: "Expresión", q: "Don't confuse kindness with weakness", a: "No confundas la amabilidad con la debilidad", example: "Don't confuse kindness with weakness.", pronunciation: "doʊnt kənˈfjuz ˈkaɪndnɪs wɪð ˈwiknɪs"},
+            {type: "Expresión", q: "During a gold rush, sell shovels", a: "El negocio está en proveer herramientas", example: "During a gold rush, sell shovels.", pronunciation: "ˈdʊrɪŋ ə ɡoʊld rʌʃ sɛl ˈʃʌvəlz"},
+            {type: "Expresión", q: "We call it a draw", a: "Lo dejamos en empate", example: "Neither won – we call it a draw.", pronunciation: "wi kɔl ɪt ə drɔ"},
+            {type: "Expresión", q: "Pull them off the sidelines", a: "Sacarlos del banquillo / del ostracismo", example: "We need to pull those experts off the sidelines.", pronunciation: "pʊl ðɛm ɔf ðə ˈsaɪdˌlaɪnz"},
+            {type: "Expresión", q: "In the midst of", a: "En medio de algo", example: "In the midst of all the problems, she stayed calm.", pronunciation: "ɪn ðə mɪdst əv"},
+            {type: "Expresión", q: "Don't mess with California", a: "No subestimes a California", example: "Don't mess with California – it's the 5th largest economy.", pronunciation: "doʊnt mɛs wɪð ˌkæləˈfɔrnjə"},
+            {type: "Expresión", q: "Kitchen-sink approach", a: "Meter todas las ideas sin filtrar", example: "They used a kitchen-sink approach to the proposal.", pronunciation: "ˈkɪtʃɪn sɪŋk əˈproʊtʃ"},
+            {type: "Expresión", q: "Never a dull moment", a: "Nunca un momento de aburrimiento", example: "With this team, never a dull moment!", pronunciation: "ˈnɛvər ə dʌl ˈmoʊmənt"},
+            {type: "Expresión", q: "Itching for", a: "Tener muchas ganas de / estar deseando", example: "She's itching for a challenge.", pronunciation: "ˈɪtʃɪŋ fɔr"},
+            {type: "Expresión", q: "Not leveling with me", a: "No ser sincero / transparente conmigo", example: "I feel like you're not leveling with me.", pronunciation: "nɑt ˈlɛvəlɪŋ wɪð mi"},
+            {type: "Expresión", q: "We'll get you on the back end", a: "Lo arreglaremos al final / te compensaremos después", example: "Don't worry, we'll get you on the back end.", pronunciation: "wil ɡɛt ju ɑn ðə bæk ɛnd"},
+            {type: "Expresión", q: "Out of the woods", a: "Salir de una situación difícil", example: "We're not out of the woods yet.", pronunciation: "aʊt əv ðə wʊdz"},
+            {type: "Expresión", q: "Iron sharpens iron", a: "Una persona mejora a otra", example: "Work with smart people – iron sharpens iron.", pronunciation: "ˈaɪərn ˈʃɑrpənz ˈaɪərn"},
+            {type: "Expresión", q: "Sounds corny / cheesy", a: "Suena cursi / ñoño / demasiado sentimental", example: "I know it sounds corny, but I mean it.", pronunciation: "saʊndz ˈkɔrni / ˈtʃizi"},
+            {type: "Expresión", q: "A ship in a harbor is safe", a: "Pero ese no es su propósito (sobre tomar riesgos)", example: "A ship in a harbor is safe, but that's not what ships are for.", pronunciation: "ə ʃɪp ɪn ə ˈhɑrbər ɪz seɪf"},
+            {type: "Expresión", q: "Milestones are better than tombstones", a: "Mejor enfocarse en logros que en el final", example: "Milestones are way better than a tombstone.", pronunciation: "ˈmaɪlˌstoʊnz ɑr ˈbɛtər ðæn ˈtumˌstoʊnz"},
+            {type: "Expresión", q: "Exposed myself to", a: "Exponerse a algo (peligro, crítica, ideas)", example: "I exposed myself to criticism.", pronunciation: "ɪkˈspoʊzd maɪˈsɛlf tu"},
+            {type: "Expresión", q: "I'm juggling work and family", a: "Compaginando / manejando varias cosas a la vez", example: "I'm juggling work and family right now.", pronunciation: "aɪm ˈdʒʌɡəlɪŋ wɜrk ænd ˈfæməli"},
+            {type: "Adjetivo", q: "Uncanny", a: "Extrañamente preciso / sorprendentemente exacto", example: "He has an uncanny ability to predict trends.", pronunciation: "ʌnˈkæni"},
+            {type: "Adjetivo", q: "Poignant", a: "Conmovedor / doloroso / emocionalmente intenso", example: "A poignant moment in the film.", pronunciation: "ˈpɔɪnjənt"},
+            {type: "Adjetivo", q: "Abhorrent", a: "Extremadamente repugnante / moralmente ofensivo", example: "Animal cruelty is absolutely abhorrent.", pronunciation: "æbˈhɔrənt"},
+            {type: "Adjetivo", q: "Unbecoming", a: "Impropio / que desencaja con tu carácter", example: "That behavior is unbecoming of you.", pronunciation: "ˌʌnbɪˈkʌmɪŋ"},
+            {type: "Adjetivo", q: "Gruesome", a: "Horrible / espantoso / que remueve el estómago", example: "A gruesome scene.", pronunciation: "ˈɡrusəm"},
+            {type: "Adjetivo", q: "Rank (it's so rank)", a: "Muy asqueroso / repugnante", example: "It's so rank in here.", pronunciation: "ræŋk"},
+            {type: "Adjetivo", q: "Heartening", a: "Alentador / que da ánimos", example: "That's heartening news.", pronunciation: "ˈhɑrtənɪŋ"},
+            {type: "Adjetivo", q: "Sanguine", a: "Optimista / confiado en situaciones difíciles", example: "She was sanguine about the company's future.", pronunciation: "ˈsæŋɡwɪn"},
+            {type: "Adjetivo", q: "Uptight", a: "Rígido / tenso / controlador en exceso", example: "Don't be so uptight about it.", pronunciation: "ˈʌpˌtaɪt"},
+            {type: "Adjetivo", q: "Cagey", a: "Reservado / cauteloso / hermético", example: "He's been very cagey about the deal.", pronunciation: "ˈkeɪdʒi"},
+            {type: "Adjetivo", q: "Outspoken", a: "Franco / directo / sin miedo a decir lo que piensa", example: "She's been outspoken about the issue.", pronunciation: "ˈaʊtˌspoʊkən"},
+            {type: "Adjetivo", q: "Absent-minded", a: "Despistado / en su mundo", example: "He's so absent-minded, he always loses his keys.", pronunciation: "ˈæbsənt ˈmaɪndɪd"},
+            {type: "Adjetivo", q: "Scatterbrained", a: "Muy despistado / cabeza en las nubes", example: "She's scatterbrained but very sweet.", pronunciation: "ˈskætərˌbreɪnd"},
+            {type: "Adjetivo", q: "Unfettered", a: "Libre / sin ataduras / sin restricciones", example: "Unfettered access to information.", pronunciation: "ʌnˈfɛtərd"},
+            {type: "Adjetivo", q: "Cherished", a: "Muy apreciado / querido / valorado", example: "A cherished memory.", pronunciation: "ˈtʃɛrɪʃt"},
+            {type: "Adjetivo", q: "Dyed-in-the-wool", a: "De pura cepa / con creencias muy arraigadas", example: "He's a dyed-in-the-wool conservative.", pronunciation: "daɪd ɪn ðə wʊl"},
+            {type: "Adjetivo", q: "Homespun", a: "Sencillo / de andar por casa / sin pretensiones", example: "Homespun wisdom from my grandfather.", pronunciation: "ˈhoʊmˌspʌn"},
+            {type: "Adjetivo", q: "Tethered to", a: "Atado a / ligado a", example: "He feels tethered to his job.", pronunciation: "ˈtɛðərd tu"},
+            {type: "Adjetivo", q: "Makeshift", a: "Improvisado / provisional con lo que hay a mano", example: "A makeshift shelter.", pronunciation: "ˈmeɪkˌʃɪft"},
+            {type: "Adjetivo", q: "Acute (problema)", a: "Agudo / intenso / más grave que lo normal", example: "The housing crisis is becoming acute.", pronunciation: "əˈkjut"},
+            {type: "Adjetivo", q: "Idiosyncratic", a: "Con rasgos únicos y distintivos de alguien", example: "It happens very idiosyncratically.", pronunciation: "ˌɪdiəˌsɪŋkrəˈtɪk"},
+            {type: "Adjetivo", q: "Preposterous", a: "Absurdo / ridículo", example: "That's a preposterous idea.", pronunciation: "prɪˈpɑstərəs"},
+            {type: "Pronunciación", q: "Fluke → Fluky", a: "/fluːk/ → /ˈfluki/ (u larga como en 'blue')", example: "It was just a fluke. A very fluky goal.", pronunciation: "fluk / ˈfluki"},
+            {type: "Pronunciación", q: "Though / Thought / Through / Thorough", a: "ðoʊ / θɔt / θruː / ˈθɜroʊ", example: "Though I thought it through thoroughly.", pronunciation: "ðoʊ / θɔt / θru / ˈθɜroʊ"},
+            {type: "Pronunciación", q: "Pithily", a: "/ˈpɪθɪli/ — concisamente", example: "He explained it pithily.", pronunciation: "ˈpɪθɪli"},
+        ];
+
+        // NIVEL 12 - Términos pendientes de la lista (60 cards)
+        const level12Cards = [
+            // Expresiones que faltaban
+            {type: "Expresión", q: "Ouch, that was harsh", a: "Ay, eso fue duro / eso dolió", example: "Ouch! That was harsh, you didn't have to say that.", pronunciation: "aʊtʃ ðæt wɑz hɑrʃ"},
+            {type: "Expresión", q: "Please don't quote me", a: "No me tomes al pie de la letra / no me cites", example: "Don't quote me on this, but I think it's true.", pronunciation: "pliz doʊnt kwoʊt mi"},
+            {type: "Expresión", q: "We are a n of one", a: "Solo hay un caso / somos únicos", example: "Our situation is a n of one – there's no comparison.", pronunciation: "wi ɑr ə en əv wʌn"},
+            {type: "Expresión", q: "Enjoy a bunch of", a: "Disfrutar un montón de algo", example: "We enjoyed a bunch of great films this weekend.", pronunciation: "ɪnˈdʒɔɪ ə bʌntʃ əv"},
+            {type: "Expresión", q: "Talk shop", a: "Hablar del trabajo fuera del trabajo", example: "We were at the barbecue and they started talking shop again.", pronunciation: "tɔk ʃɑp"},
+            {type: "Expresión", q: "Mazel tov", a: "Felicidades / enhorabuena (hebreo)", example: "You got the promotion? Mazel tov!", pronunciation: "ˈmɑzəl tɑv"},
+            {type: "Expresión", q: "He is bluffing", a: "Está fingiendo / faroleando", example: "Don't fold – he's bluffing.", pronunciation: "hi ɪz ˈblʌfɪŋ"},
+            {type: "Expresión", q: "In a defensive showing for the ages", a: "Una exhibición legendaria / que marca época", example: "That was a defensive showing for the ages.", pronunciation: "ɪn ə dɪˈfɛnsɪv ˈʃoʊɪŋ fɔr ðə ˈeɪdʒɪz"},
+            {type: "Expresión", q: "Lose-lose is in a tug-of-war with win-win", a: "El tira y afloja entre perder-perder y ganar-ganar", example: "Negotiations are a tug-of-war between lose-lose and win-win.", pronunciation: "luz luz ɪz ɪn ə tʌɡ əv wɔr"},
+            {type: "Expresión", q: "Call on vs Call upon", a: "Call on: pedir a alguien / Call upon: petición formal u obligación", example: "The teacher called on me. The president called upon citizens to stay calm.", pronunciation: "kɔl ɑn / kɔl əˈpɑn"},
+            {type: "Expresión", q: "Upon arrival", a: "Al llegar / tan pronto como llegó", example: "Upon arrival, please call me.", pronunciation: "əˈpɑn əˈraɪvəl"},
+            {type: "Expresión", q: "Blow (jerga)", a: "Cocaína", example: "The character in the film was hooked on blow.", pronunciation: "bloʊ"},
+            {type: "Expresión", q: "By sheer willpower", a: "Por pura fuerza de voluntad", example: "He finished the race by sheer willpower.", pronunciation: "baɪ ʃɪr ˈwɪlˌpaʊər"},
+            {type: "Expresión", q: "Sheer volume", a: "Enorme volumen / volumen absoluto", example: "The sheer volume of data is overwhelming.", pronunciation: "ʃɪr ˈvɑljum"},
+            {type: "Expresión", q: "Do you have any questions? Fire away", a: "¿Tienes preguntas? Dispara / adelante", example: "Any questions? – Yes, a couple. – OK, fire away.", pronunciation: "ˈfaɪər əˈweɪ"},
+            {type: "Expresión", q: "Big shoutout to", a: "Un enorme agradecimiento / reconocimiento público a", example: "A big shoutout to everyone who helped.", pronunciation: "bɪɡ ˈʃaʊtˌaʊt tu"},
+            {type: "Expresión", q: "Let it rip (capitalismo)", a: "A lo bestia / sin freno / sin regulación", example: "He hinted at the fragility of let-it-rip capitalism.", pronunciation: "lɛt ɪt rɪp"},
+            {type: "Expresión", q: "Goofing on", a: "Hacer bromas sobre / burlarse tontamente", example: "They were goofing on him all night.", pronunciation: "ˈɡufɪŋ ɑn"},
+            {type: "Expresión", q: "The greatest thing since sliced bread", a: "Lo mejor que se ha inventado", example: "This app is the greatest thing since sliced bread.", pronunciation: "ðə ˈɡreɪtɪst θɪŋ sɪns slaɪst brɛd"},
+            {type: "Expresión", q: "Pinning for the moon", a: "Anhelando lo imposible", example: "I'm pinning for the moon – it'll never happen.", pronunciation: "ˈpɪnɪŋ fɔr ðə mun"},
+
+            // Verbos que faltaban
+            {type: "Verbo", q: "To give it away", a: "Darlo gratis / regalarlo / revelar algo", example: "Who will give away the bride? / Don't give away the ending!", pronunciation: "tu ɡɪv ɪt əˈweɪ"},
+            {type: "Verbo", q: "To peep (someone)", a: "Espiar / mirar a escondidas", example: "Stop peeping through the window.", pronunciation: "tu pip"},
+            {type: "Verbo", q: "To tout", a: "Promocionar / presumir / vender activamente", example: "He touted the product as a revolution.", pronunciation: "tu taʊt"},
+            {type: "Verbo", q: "To nudge into action", a: "Empujar suavemente hacia la acción", example: "The deadline nudged me into action.", pronunciation: "tu nʌdʒ ˈɪntu ˈækʃən"},
+            {type: "Verbo", q: "To field (questions)", a: "Responder / manejar preguntas o demandas", example: "She fielded questions from the audience.", pronunciation: "tu fild"},
+            {type: "Verbo", q: "To entail", a: "Implicar / conllevar / suponer necesariamente", example: "This job entails long hours.", pronunciation: "tu ɪnˈteɪl"},
+            {type: "Verbo", q: "To take in (data)", a: "Asimilar / ingestar / procesar información", example: "There was so much info it was hard to take it all in.", pronunciation: "tu teɪk ɪn"},
+            {type: "Verbo", q: "Rinse off", a: "Enjuagarse / quitar jabón, arena o cloro con agua", example: "Rinse off before getting in the pool.", pronunciation: "rɪns ɔf"},
+            {type: "Verbo", q: "To spill onto", a: "Derramarse sobre / extenderse hacia / pasar a afectar", example: "The water spilled onto the floor.", pronunciation: "tu spɪl ˈɑntu"},
+            {type: "Verbo", q: "To disavow", a: "Rechazar / desmarcarse / renegar de", example: "It disavows a prior commitment.", pronunciation: "tu ˌdɪsəˈvaʊ"},
+            {type: "Verbo", q: "To level with someone", a: "Ser sincero / transparente con alguien", example: "Let me level with you – it's not looking good.", pronunciation: "tu ˈlɛvəl wɪð ˈsʌmwʌn"},
+            {type: "Verbo", q: "To heed", a: "Prestar atención / hacer caso a una advertencia", example: "Heed the warning.", pronunciation: "tu hid"},
+            {type: "Verbo", q: "To cling (clung)", a: "Aferrarse / pegarse fuertemente", example: "She clung to the handrail.", pronunciation: "tu klɪŋ / klʌŋ"},
+            {type: "Verbo", q: "To seek (sought)", a: "Buscar / perseguir", example: "She sought solace in music.", pronunciation: "tu sik / sɔt"},
+            {type: "Verbo", q: "To strike a nerve", a: "Tocar una fibra sensible", example: "That comment really struck a nerve.", pronunciation: "tu straɪk ə nɜrv"},
+            {type: "Verbo", q: "To encroach on", a: "Invadir espacio, autoridad o derecho ajeno", example: "Don't encroach on my privacy.", pronunciation: "tu ɪnˈkroʊtʃ ɑn"},
+
+            // Sustantivos que faltaban
+            {type: "Sustantivo", q: "Acquaintance", a: "Conocido (no amigo íntimo) / conocimiento superficial", example: "She's not a close friend, just an acquaintance.", pronunciation: "əˈkweɪntəns"},
+            {type: "Sustantivo", q: "Lore", a: "Historia interna / mitología de un universo", example: "The game has incredible lore.", pronunciation: "lɔr"},
+            {type: "Sustantivo", q: "Upheaval", a: "Trastorno / convulsión / cambio brusco y difícil", example: "The emotional upheaval of the divorce.", pronunciation: "ʌpˈhivəl"},
+            {type: "Sustantivo", q: "Accolades", a: "Elogios / reconocimientos / premios", example: "She received accolades for her work.", pronunciation: "ˈækəˌleɪdz"},
+            {type: "Sustantivo", q: "Taunt", a: "Burla / provocación / pulla", example: "He ignored the taunts from the crowd.", pronunciation: "tɔnt"},
+            {type: "Sustantivo", q: "Hubris", a: "Arrogancia / exceso de confianza que lleva al error", example: "There is a lot of hubris in that statement.", pronunciation: "ˈhjubrɪs"},
+            {type: "Sustantivo", q: "Solace", a: "Consuelo / alivio emocional", example: "She found solace in music.", pronunciation: "ˈsɑləs"},
+            {type: "Sustantivo", q: "Ripple effect", a: "Efecto dominó / efecto en cadena", example: "There's a ripple effect beyond my inner circle.", pronunciation: "ˈrɪpəl ɪˈfɛkt"},
+            {type: "Sustantivo", q: "Moat (negocios)", a: "Ventaja competitiva duradera / foso defensivo", example: "What is their economic moat?", pronunciation: "moʊt"},
+            {type: "Sustantivo", q: "Vested interest", a: "Interés personal creado / motivación personal importante", example: "He has a vested interest in the outcome.", pronunciation: "ˈvɛstɪd ˈɪntrɪst"},
+            {type: "Sustantivo", q: "Errand", a: "Recado / encargo / gestión pendiente", example: "I have a few errands to run.", pronunciation: "ˈɛrənd"},
+
+            // Adjetivos que faltaban
+            {type: "Adjetivo", q: "Tech-savvy", a: "Con mucho dominio tecnológico", example: "He's very tech-savvy.", pronunciation: "tɛk ˈsævi"},
+            {type: "Adjetivo", q: "Spacey / Spacy", a: "Desconectado / distraído / parece en otro mundo", example: "Sorry, I'm a bit spacey today.", pronunciation: "ˈspeɪsi"},
+            {type: "Adjetivo", q: "Unhinged", a: "Muy loco / desequilibrado / trastornado", example: "That reply was completely unhinged.", pronunciation: "ʌnˈhɪndʒd"},
+            {type: "Adjetivo", q: "Uptight", a: "Rígido / excesivamente controlador / tenso", example: "Don't be so uptight about it.", pronunciation: "ˈʌpˌtaɪt"},
+            {type: "Adjetivo", q: "Grim (prognosis)", a: "Sombrío / desolador", example: "The prognosis was grim.", pronunciation: "ɡrɪm"},
+            {type: "Adjetivo", q: "Excruciating", a: "Insoportable / que causa dolor o vergüenza extremos", example: "The wait was excruciating.", pronunciation: "ɪkˈskruʃiˌeɪtɪŋ"},
+            {type: "Adjetivo", q: "Adamant", a: "Firme / categórico / que no cede", example: "He's pretty adamant about it.", pronunciation: "ˈædəmənt"},
+            {type: "Adjetivo", q: "Sanguine", a: "Optimista / confiado incluso en situaciones difíciles", example: "She remained sanguine about the outcome.", pronunciation: "ˈsæŋɡwɪn"},
+
+            // Pronunciación y confusiones
+            {type: "Pronunciación", q: "Aghast at", a: "/əˈɡæst æt/ — consternado / horrorizado", example: "She stood aghast at the news.", pronunciation: "ə-GAST æt"},
+            {type: "Pronunciación", q: "Deterrence", a: "/dɪˈtɛrəns/ — disuasión", example: "Nuclear deterrence is still debated.", pronunciation: "di-TÉ-rens"},
+            {type: "Pronunciación", q: "Pithily", a: "/ˈpɪθɪli/ — concisamente / de forma precisa y breve", example: "He explained it pithily.", pronunciation: "PÍ-θɪ-li"},
+            {type: "Pronunciación", q: "Prior vs Prayer", a: "Prior: /ˈpraɪər/ PRAI-er / Prayer: /preər/ PRER", example: "A prior commitment. A daily prayer.", pronunciation: "ˈpraɪər / preər"},
+            {type: "Pronunciación", q: "Nitty-gritty", a: "/ˌnɪt.iˈɡrɪt.i/ — NÍ-ti GRÍ-ti", example: "Let's get down to the nitty-gritty.", pronunciation: "ˌnɪti ˈɡrɪti"},
+        ];
+
+        let allLevels = [
+            {name: "Nivel 1 - Expresiones Básicas", cards: level1Cards, color: "#48bb78"},
+            {name: "Nivel 2 - Phrasal Verbs", cards: level2Cards, color: "#4299e1"},
+            {name: "Nivel 3 - Negocios", cards: level3Cards, color: "#9f7aea"},
+            {name: "Nivel 4 - Adjetivos", cards: level4Cards, color: "#ed8936"},
+            {name: "Nivel 5 - Verbos", cards: level5Cards, color: "#e53e3e"},
+            {name: "Nivel 6 - Sustantivos", cards: level6Cards, color: "#38b2ac"},
+            {name: "Nivel 7 - Slang & Coloquial", cards: level7Cards, color: "#d69e2e"},
+            {name: "Nivel 8 - Tiempo & Contexto", cards: level8Cards, color: "#805ad5"},
+            {name: "Nivel 9 - Slang & Coloquial 2.0", cards: level9Cards, color: "#e53e8a"},
+            {name: "Nivel 10 - Verbos & Sustantivos Avanzados", cards: level10Cards, color: "#2b6cb0"},
+            {name: "Nivel 11 - Expresiones & Adjetivos Avanzados", cards: level11Cards, color: "#276749"},
+            {name: "Nivel 12 - Términos Pendientes", cards: level12Cards, color: "#c05621"}
+        ];
+
+        let currentLevel = 0;
+        let flashcards = [...allLevels[0].cards];
+        let currentIndex = 0;
+        let score = 0;
+        let isFlipped = false;
+        let reviewCards = [];
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function createLevelSelector() {
+            const selector = document.getElementById('levelSelector');
+            selector.innerHTML = '';
+            
+            allLevels.forEach((level, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'level-btn';
+                if (index === currentLevel) btn.classList.add('active');
+                
+                btn.innerHTML = `
+                    <div class="level-name">${level.name}</div>
+                    <div class="level-count">${level.cards.length} tarjetas</div>
+                `;
+                
+                btn.onclick = () => loadLevel(index);
+                selector.appendChild(btn);
+            });
+        }
+
+        function loadLevel(levelIndex) {
+            currentLevel = levelIndex;
+            flashcards = [...allLevels[levelIndex].cards];
+            shuffleArray(flashcards);
+            currentIndex = 0;
+            score = 0;
+            reviewCards = [];
+            
+            createLevelSelector();
+            updateLevelInfo();
+            showCard();
+            updateStats();
+        }
+
+        function updateLevelInfo() {
+            const info = document.getElementById('levelInfo');
+            info.textContent = `📚 ${allLevels[currentLevel].name}`;
+        }
+
+        function initializeCards() {
+            createLevelSelector();
+            updateLevelInfo();
+            shuffleArray(flashcards);
+            showCard();
+            updateStats();
+        }
+
+        function showCard() {
+            if (currentIndex >= flashcards.length) {
+                if (reviewCards.length > 0) {
+                    alert(`¡Terminaste! Tienes ${reviewCards.length} tarjetas para revisar.`);
+                    flashcards.push(...reviewCards);
+                    reviewCards = [];
+                    currentIndex = 0;
+                } else {
+                    alert(`¡Felicidades! Completaste todas las tarjetas. Puntuación: ${score}/${flashcards.length}`);
+                    return;
+                }
+            }
+
+            const card = flashcards[currentIndex];
+            document.getElementById('question').textContent = card.q;
+            document.getElementById('answer').textContent = card.a;
+            document.getElementById('example').textContent = card.example;
+            document.getElementById('pronunciation').textContent = card.pronunciation || '';
+            document.getElementById('cardType').textContent = card.type;
+            
+            if (isFlipped) {
+                flipCard();
+            }
+            
+            updateStats();
+        }
+
+        function flipCard() {
+            const card = document.getElementById('flashcard');
+            card.classList.toggle('flipped');
+            isFlipped = !isFlipped;
+        }
+
+        function nextCard() {
+            currentIndex++;
+            showCard();
+        }
+
+        function markCorrect() {
+            score++;
+            nextCard();
+        }
+
+        function markIncorrect() {
+            reviewCards.push(flashcards[currentIndex]);
+            nextCard();
+        }
+
+        function shuffleCards() {
+            loadLevel(currentLevel);
+        }
+
+        function updateStats() {
+            document.getElementById('currentCard').textContent = currentIndex + 1;
+            document.getElementById('totalCards').textContent = flashcards.length;
+            document.getElementById('score').textContent = score;
+            
+            const progress = ((currentIndex) / flashcards.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                flipCard();
+            } else if (e.key === 'ArrowRight') {
+                nextCard();
+            } else if (e.key === 'y' || e.key === 'Y') {
+                markCorrect();
+            } else if (e.key === 'n' || e.key === 'N') {
+                markIncorrect();
+            }
+        });
+
+        // Initialize on load
+        initializeCards();
+    </script>
+</body>
+</html>
